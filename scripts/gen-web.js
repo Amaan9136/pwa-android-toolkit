@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { parseArgs } = require('../lib/args');
 const { loadProfile } = require('../lib/profile');
+const { offlineAssets } = require('../lib/offline');
 const { log, ok, warn } = require('../lib/shell');
 
 const args = parseArgs(process.argv.slice(2));
@@ -11,7 +12,9 @@ const profile = loadProfile(args.profile || args._[0]);
 const webDir = path.join(profile._outputDir, 'web');
 fs.mkdirSync(webDir, { recursive: true });
 
+const offline = profile.offline.enabled ? offlineAssets(profile) : { markup: '', files: {} };
 const config = {
+  offline: offline.markup,
   mobileOnly: profile.mobileOnly,
   viewport: profile.viewport,
   pullToRefresh: profile.pullToRefresh,
@@ -21,6 +24,7 @@ const config = {
 };
 const clientJs = `window.__TWA_CONFIG__=${JSON.stringify(config)};\n` + fs.readFileSync(path.join(__dirname, '..', 'lib', 'twa-client.js'), 'utf8');
 fs.writeFileSync(path.join(webDir, 'twa-mobile.js'), clientJs, 'utf8');
+Object.entries(offline.files).forEach(([f, c]) => fs.writeFileSync(path.join(webDir, f), c, 'utf8'));
 
 const snippet = [
   `<meta name="viewport" content="${profile.viewport}">`,
@@ -51,6 +55,10 @@ if (profile.webRoot) {
   } else {
     fs.writeFileSync(path.join(root, 'twa-mobile.js'), clientJs, 'utf8');
     ok(`Wrote ${path.join(root, 'twa-mobile.js')}`);
+    Object.entries(offline.files).forEach(([f, c]) => {
+      fs.writeFileSync(path.join(root, f), c, 'utf8');
+      ok(`Wrote ${path.join(root, f)}`);
+    });
     const manifestPath = profile.webManifestPath
       ? path.resolve(root, profile.webManifestPath)
       : ['manifest.json', 'manifest.webmanifest'].map((f) => path.join(root, f)).find((f) => fs.existsSync(f));

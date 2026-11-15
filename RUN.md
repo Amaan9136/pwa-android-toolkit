@@ -249,7 +249,13 @@ nothing extra to configure:
 - themes browser defaults: form controls, scrollbars, text selection, focus
   ring, `<progress>`, autofill, color-scheme (`ui.nativeTheme`);
 - draws a themed pull-to-refresh: circle = `background`, border = `border`,
-  spinner = `ring` (each has a `*Dark` variant).
+  spinner = `ring` (each has a `*Dark` variant);
+- shows a themed "You're offline" screen with the profile's `iconUrl` logo when
+  the connection drops (`offline` in the profile: `enabled`, `title`, `message`,
+  `button`, `status`, `background`, `backgroundDark`). `gen-web` also writes
+  `twa-offline.html` and `twa-sw.js` next to `twa-mobile.js`; the service worker
+  serves that page when the app is launched with no connection. If your site
+  already registers its own service worker, add `importScripts('/twa-sw.js')` to it.
 
 **Automatic vs manual.** Set `webRoot` (path to your site's static/public
 folder) in the profile and `npm run gen-web -- --profile <n>` (also run by
@@ -503,6 +509,7 @@ webtwa verify --profile myapp
   "pullToRefresh": { "enabled": "auto", "threshold": 70, "background": "#fff", "backgroundDark": "#000", "border": "#000", "borderDark": "#fff", "ring": "#000", "ringDark": "#fff" },
   "progressBar": { "enabled": true, "height": 3, "color": "#000", "colorDark": "#fff" },
   "ui": { "nativeTheme": true, "safeArea": "auto", "lockContextMenu": true, "lockSelection": false },
+  "offline": { "enabled": true, "title": "You're offline", "message": "Check your internet connection and try again.", "button": "Try again", "status": "Waiting for connection…" },
   "webRoot": "",                         // optional: your site's public folder, enables auto-install of web files
   "webHtml": [],                          // optional: HTML files (relative to webRoot) to inject the head snippet into
   "webManifestPath": "",                  // optional: manifest path relative to webRoot
