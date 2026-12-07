@@ -1,4 +1,4 @@
-# RUN.md — webtwa: Web-to-Android PWA Toolkit
+# RUN.md — pwa-android-toolkit: Web-to-Android PWA Toolkit
 
 Everything you need to turn **any** website's PWA into a signed Android App
 Bundle (`.aab`) for Google Play and a signed `.apk` for direct download and
@@ -38,8 +38,8 @@ npm run doctor
 ## 1. Install
 
 ```bash
-git clone https://github.com/Amaan9136/web-to-androidapk.git
-cd web-to-androidapk
+git clone https://github.com/Amaan9136/pwa-android-toolkitapk.git
+cd pwa-android-toolkitapk
 npm install
 ```
 

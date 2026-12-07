@@ -25,7 +25,7 @@ const COMMANDS = {
 const [, , cmd, ...rest] = process.argv;
 
 if (!cmd || !COMMANDS[cmd]) {
-  console.log(`webtwa — general Web-to-Android PWA (TWA) toolkit
+  console.log(`pwa-android-toolkit — general Web-to-Android PWA (TWA) toolkit
 
 Usage:
   webtwa <command> [--profile <name>] [flags]
