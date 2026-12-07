@@ -38,8 +38,8 @@ npm run doctor
 ## 1. Install
 
 ```bash
-git clone https://github.com/Amaan9136/pwa-android-toolkitapk.git
-cd pwa-android-toolkitapk
+git clone https://github.com/Amaan9136/pwa-android-toolkit.git
+cd pwa-android-toolkit
 npm install
 ```
 

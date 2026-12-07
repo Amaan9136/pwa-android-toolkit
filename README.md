@@ -28,7 +28,7 @@ setup, building, signing, and publishing.
 
 🤖 **Take AI‑assisted help:** The **[PROMPT.md](./PROMPT.md)** file provides a ready‑to‑use prompt you can give to any LLM (Claude, ChatGPT, etc.) to walk through setup and usage step‑by‑step.
 
-Repo: https://github.com/Amaan9136/pwa-android-toolkitapk
+Repo: https://github.com/Amaan9136/pwa-android-toolkit
 
 ## Project layout
 

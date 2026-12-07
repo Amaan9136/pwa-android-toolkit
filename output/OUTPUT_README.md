@@ -1,2 +1,5 @@
-- DELETE output/<NAME> FOLDERS FOR NEW BUILD OR REBUILD THE PROJECTS CLEARLY WITHOUT ANY ISSUES. 
-- DO THIS FOR EVERY BUILDS
+# Rebuilding Projects
+
+Before rebuilding an app, delete its existing folder inside `output/` (e.g., `output/<app-name>/`) to ensure a clean build and avoid conflicts with previous build artifacts.
+
+Repeat this for every rebuild.
