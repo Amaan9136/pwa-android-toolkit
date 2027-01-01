@@ -1,0 +1,68 @@
+{
+  "packageId": "com.citygold.marketing",
+  "host": "city-gold-marketing.vercel.app",
+  "name": "City Gold Marketing",
+  "launcherName": "City Gold Marketing",
+  "display": "standalone",
+  "orientation": "default",
+  "mobileOnly": true,
+  "viewport": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
+  "webManifestUrl": "https://city-gold-marketing.vercel.app/manifest.webmanifest",
+  "startUrl": "/",
+  "iconUrl": "https://city-gold-marketing.vercel.app/icons/android-chrome-512x512.png",
+  "maskableIconUrl": "https://city-gold-marketing.vercel.app/icons/maskable-icon.png",
+  "monochromeIconUrl": "",
+  "themeColor": "#a8141f",
+  "themeColorDark": "#a8141f",
+  "navigationColor": "#ffffff",
+  "navigationColorDark": "#ffffff",
+  "backgroundColor": "#ffffff",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "minSdkVersion": 24,
+  "fallbackType": "customtabs",
+  "enableNotifications": false,
+  "enableSiteSettingsShortcut": true,
+  "additionalTrustedOrigins": [],
+  "splashScreenFadeOutDuration": 300,
+  "pullToRefresh": {
+    "enabled": "auto",
+    "threshold": 70,
+    "background": "#ffffff",
+    "backgroundDark": "#ffffff",
+    "border": "#b5891c",
+    "borderDark": "#b5891c",
+    "ring": "#a8141f",
+    "ringDark": "#a8141f"
+  },
+  "progressBar": {
+    "enabled": true,
+    "height": 3,
+    "color": "#b5891c",
+    "colorDark": "#b5891c"
+  },
+  "ui": {
+    "nativeTheme": false,
+    "safeArea": "auto",
+    "lockContextMenu": false,
+    "lockSelection": false
+  },
+  "offline": {
+    "enabled": false
+  },
+  "webRoot": "C:/Users/Amaan M k/Downloads/marketing-app/public",
+  "webHtml": [],
+  "webManifestPath": "",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "shortcuts": [],
+  "signingKey": {
+    "path": "keystores/city-gold-marketing.jks",
+    "alias": "city-gold-marketing",
+    "dn": "CN=City Gold Marketing, OU=Engineering, O=Automatech, L=Bengaluru, S=Karnataka, C=IN"
+  },
+  "playSigningFingerprint": []
+}
